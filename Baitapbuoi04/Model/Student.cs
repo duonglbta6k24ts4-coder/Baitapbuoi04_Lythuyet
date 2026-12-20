@@ -1,14 +1,18 @@
-﻿using System.ComponentModel.DataAnnotations;
-
+﻿
 namespace Baitapbuoi04.Model
 {
     public class Student
     {
-        [Key]
         public int Id { get; set; }
 
-        public string FullName { get; set; } = string.Empty;
+        public required string FullName { get; set; }
 
         public double Grade { get; set; }
+
+        // Foreign Key
+        public int ClassId { get; set; }
+
+        // Navigation Property
+        public Class Class { get; set; } = null!;
     }
 }
